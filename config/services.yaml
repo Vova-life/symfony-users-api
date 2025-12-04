@@ -1,0 +1,19 @@
+services:
+  # ... тут багато стандартного коду ...
+  # ... (autowire, autoconfigure тощо) ...
+
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Entity/'
+      - '../src/Kernel.php'
+
+  # ОСЬ ЦЕ МАЄ БУТИ ТУТ (В КІНЦІ):
+  App\EventListener\ExceptionListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.exception }
